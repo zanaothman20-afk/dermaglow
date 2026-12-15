@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Leaf, Barcode, Truck, Boxes, Tags, Calculator, BarChart3, Settings, LogOut, Store } from "lucide-react";
+import { Leaf, Barcode, Truck, Boxes, Tags, Calculator, BarChart3, Settings, LogOut, Store, MessageSquare } from "lucide-react";
 import { requireStaff } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { getLocale } from "@/lib/locale";
@@ -10,16 +10,18 @@ import { logoutAction } from "../actions";
 export const dynamic = "force-dynamic";
 
 export default async function AdminPanelLayout({ children }: { children: React.ReactNode }) {
-  const [session, locale, packingCount] = await Promise.all([
+  const [session, locale, packingCount, openChatsCount] = await Promise.all([
     requireStaff(),
     getLocale(),
     db.order.count({ where: { status: "PACKING" } }),
+    db.chatInquiry.count({ where: { status: "OPEN" } }),
   ]);
   const t = getDict(locale).admin;
 
   const NAV = [
     { href: "/admin", label: t.nav.orders, icon: Barcode },
     { href: "/admin/orders", label: t.nav.history, icon: Truck },
+    { href: "/admin/chats", label: t.nav.chats, icon: MessageSquare },
     { href: "/admin/products", label: t.nav.products, icon: Boxes },
     { href: "/admin/discounts", label: t.nav.discounts, icon: Tags },
     { href: "/admin/accounting", label: t.nav.accounting, icon: Calculator },
@@ -60,6 +62,9 @@ export default async function AdminPanelLayout({ children }: { children: React.R
               {n.label}
               {n.href === "/admin" && packingCount > 0 && (
                 <span className="rounded-full bg-amber-400 px-1.5 py-0.5 text-[10px] font-black text-leather-950">{packingCount}</span>
+              )}
+              {n.href === "/admin/chats" && openChatsCount > 0 && (
+                <span className="rounded-full bg-emerald-400 px-1.5 py-0.5 text-[10px] font-black text-leather-950">{openChatsCount}</span>
               )}
             </Link>
           ))}

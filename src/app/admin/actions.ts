@@ -306,3 +306,11 @@ export async function addCourierAction(fd: FormData) {
   revalidatePath("/admin");
   return { ok: true };
 }
+
+export async function toggleChatStatusAction(id: string, nextStatus: "OPEN" | "RESOLVED") {
+  await requireStaff();
+  await db.chatInquiry.update({ where: { id }, data: { status: nextStatus } });
+  revalidatePath("/admin/chats");
+  revalidatePath("/admin");
+  return { ok: true };
+}

@@ -131,7 +131,7 @@ const ckb = {
   admin: {
     store: "فرۆشگا", logout: "دەرچوون", loginTitle: "چوونەژوورەوەی بەڕێوەبەر و کۆگا",
     email: "ئیمەیڵ", password: "وشەی نهێنی", signIn: "چوونەژوورەوە",
-    nav: { orders: "داواکاری و بارکۆد", history: "مێژوو و گەیاندن", products: "کۆگا و بەرهەمەکان", discounts: "داشکاندنەکان", accounting: "بیڵی کڕین و تێچوو", analytics: "ئامار و قازانج", settings: "ڕێکخستنەکان" },
+    nav: { orders: "داواکاری و بارکۆد", history: "مێژوو و گەیاندن", chats: "چاتەکان", products: "کۆگا و بەرهەمەکان", discounts: "داشکاندنەکان", accounting: "بیڵی کڕین و تێچوو", analytics: "ئامار و قازانج", settings: "ڕێکخستنەکان" },
   },
 };
 
@@ -246,7 +246,7 @@ const ar: typeof ckb = {
   admin: {
     store: "المتجر", logout: "خروج", loginTitle: "تسجيل دخول الإدارة والمخزن",
     email: "البريد الإلكتروني", password: "كلمة المرور", signIn: "دخول",
-    nav: { orders: "الطلبات والباركود", history: "السجل والتوصيل", products: "المخزن والمنتجات", discounts: "التخفيضات", accounting: "فواتير الشراء والتكلفة", analytics: "الإحصائيات والأرباح", settings: "الإعدادات" },
+    nav: { orders: "الطلبات والباركود", history: "السجل والتوصيل", chats: "المحادثات", products: "المخزن والمنتجات", discounts: "التخفيضات", accounting: "فواتير الشراء والتكلفة", analytics: "الإحصائيات والأرباح", settings: "الإعدادات" },
   },
 };
 
@@ -361,7 +361,7 @@ const en: typeof ckb = {
   admin: {
     store: "Store", logout: "Logout", loginTitle: "Admin & Warehouse Login",
     email: "Email", password: "Password", signIn: "Sign In",
-    nav: { orders: "Orders & Barcode", history: "History & Delivery", products: "Inventory", discounts: "Discounts", accounting: "Bills & Cost", analytics: "Analytics", settings: "Settings" },
+    nav: { orders: "Orders & Barcode", history: "History & Delivery", chats: "Chats", products: "Inventory", discounts: "Discounts", accounting: "Bills & Cost", analytics: "Analytics", settings: "Settings" },
   },
 };
 

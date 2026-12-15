@@ -5,6 +5,7 @@ import { getLocale } from "@/lib/locale";
 import { getDict, pickLang } from "@/lib/i18n";
 import { LangSwitcher } from "@/components/lang-switcher";
 import { CartButton, CartDrawer } from "@/components/store/cart";
+import { ChatbotWidget } from "@/components/store/chatbot-widget";
 import { Pixels } from "@/components/store/pixels";
 
 export const dynamic = "force-dynamic";
@@ -87,6 +88,7 @@ export default async function StoreLayout({ children }: { children: React.ReactN
       </footer>
 
       <CartDrawer locale={locale} />
+      <ChatbotWidget locale={locale} />
       <Pixels />
     </>
   );

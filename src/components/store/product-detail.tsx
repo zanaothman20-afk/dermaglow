@@ -1,12 +1,13 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import { useMemo, useState } from "react";
-import { Play, ShieldCheck, ShoppingCart, Sparkles, BookOpen } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { Play, ShieldCheck, ShoppingCart, Sparkles, BookOpen, MessageCircle } from "lucide-react";
 import { toast } from "sonner";
 import { discountPct } from "@/lib/format";
 import { formatMoney, getDict, type Locale } from "@/lib/i18n";
 import { useCart } from "./cart-store";
+import { useChatStore } from "./chat-store";
 
 type ProductData = {
   slug: string; name: string; brand: string; price: number; compareAtPrice: number | null;
@@ -20,6 +21,13 @@ export function ProductDetail({ product: p, locale }: { product: ProductData; lo
   const t = getDict(locale);
   const add = useCart((s) => s.add);
   const setOpen = useCart((s) => s.setOpen);
+  const setChatProduct = useChatStore((s) => s.setProduct);
+  const openWithProduct = useChatStore((s) => s.openWithProduct);
+
+  useEffect(() => {
+    setChatProduct({ slug: p.slug, name: p.name });
+    return () => setChatProduct(null);
+  }, [p.slug, p.name, setChatProduct]);
 
   const colors = useMemo(() => {
     const map = new Map<string, { name: string; hex: string; stock: number }>();
@@ -182,10 +190,24 @@ export function ProductDetail({ product: p, locale }: { product: ProductData; lo
             )}
           </div>
 
-          <button onClick={onAdd} disabled={!selected || selected.stock <= 0} className="btn-primary w-full py-3.5 text-base">
-            <ShoppingCart className="size-5 text-amber-300" />
-            {!selected || selected.stock <= 0 ? t.outOfStockBtn : t.addToCart}
-          </button>
+          <div className="space-y-2.5">
+            <button onClick={onAdd} disabled={!selected || selected.stock <= 0} className="btn-primary w-full py-3.5 text-base">
+              <ShoppingCart className="size-5 text-amber-300" />
+              {!selected || selected.stock <= 0 ? t.outOfStockBtn : t.addToCart}
+            </button>
+            <button
+              type="button"
+              onClick={() => openWithProduct({ slug: p.slug, name: p.name })}
+              className="flex w-full items-center justify-center gap-2 rounded-xl border-2 border-leather-300 bg-leather-50 px-4 py-3 text-sm font-extrabold text-leather-900 transition hover:border-leather-600 hover:bg-leather-100"
+            >
+              <MessageCircle className="size-4 text-leather-700" />
+              {locale === "ar"
+                ? "لديك سؤال حول هذا المنتج؟ تحدث مع المساعد"
+                : locale === "en"
+                  ? "Have a question about this product? Chat with Assistant"
+                  : "پرسیارت هەیە سەبارەت بەم بەرهەمە؟ چات لەگەڵ یاریدەدەر"}
+            </button>
+          </div>
         </div>
       </div>
     </div>
