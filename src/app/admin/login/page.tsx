@@ -1,6 +1,6 @@
 "use client";
 import { useActionState } from "react";
-import { Briefcase, Lock } from "lucide-react";
+import { Leaf, Lock } from "lucide-react";
 import { loginAction } from "../actions";
 
 export default function AdminLoginPage() {
@@ -11,9 +11,9 @@ export default function AdminLoginPage() {
       <div className="card w-full max-w-sm overflow-hidden">
         <div className="leather-dark p-6 text-center text-white">
           <div className="stitch mx-auto mb-3 flex size-12 items-center justify-center rounded-xl text-amber-400">
-            <Briefcase className="size-6" />
+            <Leaf className="size-6" />
           </div>
-          <h1 className="text-xl font-black" dir="ltr">Kurd<span className="text-amber-400">Leather</span> Admin</h1>
+          <h1 className="text-xl font-black" dir="ltr">Derma<span className="text-amber-400">Glow</span> Admin</h1>
           <p className="mt-1 text-xs text-leather-200">چوونەژوورەوەی بەڕێوەبەر و کۆگا</p>
         </div>
 
