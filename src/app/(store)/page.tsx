@@ -64,8 +64,8 @@ export default async function HomePage({ searchParams }: { searchParams: SP }) {
           </div>
           <div className="grid w-full shrink-0 grid-cols-2 gap-3.5 lg:w-auto">
             {[
-              { slug: "vitamins", label: t.womenBags, tag: t.italianLeather, img: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=500&q=80" },
-              { slug: "omega-heart", label: t.leatherJackets, tag: t.handmade, img: "https://images.unsplash.com/photo-1577401239170-897942555fb3?auto=format&fit=crop&w=500&q=80" },
+              { slug: "vitamins", label: t.womenBags, tag: t.italianLeather, img: "/images/hero-vitamins.jpg" },
+              { slug: "omega-heart", label: t.leatherJackets, tag: t.handmade, img: "/images/hero-omega3.jpg" },
             ].map((c, i) => (
               <Link key={c.slug} href={`/?category=${c.slug}#catalog`} className={`group relative h-48 w-full overflow-hidden rounded-2xl border border-leather-600/60 shadow-lg sm:w-44 ${i ? "sm:mt-5" : ""}`}>
                 <Image src={c.img} alt={c.label} fill sizes="176px" className="object-cover transition-transform duration-500 group-hover:scale-110" priority />
